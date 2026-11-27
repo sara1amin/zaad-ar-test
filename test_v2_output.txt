@@ -1,0 +1,34 @@
+Task S2-SA-04 · v1-B vs v2 · tracking proxy + QR scan
+
+== v1_B: 3001 keypoints · grid coverage 69%
+   ~12 cm                       inliers 1033  corner err  0.08%  track PASS  QR PASS
+   ~20 cm                       inliers 1248  corner err  0.23%  track PASS  QR PASS
+   ~35 cm                       inliers  766  corner err  0.27%  track PASS  QR PASS
+   ~50 cm                       inliers  513  corner err  0.42%  track PASS  QR PASS
+   ~20 cm + 30% tilt            inliers  174  corner err  2.58%  track PASS  QR PASS
+   ~35 cm + 20% tilt            inliers  306  corner err  1.44%  track PASS  QR PASS
+   ~20 cm + 45° rotation        inliers 1146  corner err  0.22%  track PASS  QR PASS
+   ~35 cm + blur                inliers  848  corner err  0.41%  track PASS  QR PASS
+   ~20 cm + dim light 40%       inliers 1253  corner err  0.90%  track PASS  QR PASS
+   ~35 cm + tilt + blur + dim   inliers  629  corner err  0.74%  track PASS  QR PASS
+   ~20 cm, plate covers bottom 40% inliers 1136  corner err  0.48%  track PASS  QR PASS
+   ~20 cm, hand covers left 40% inliers  996  corner err  0.27%  track PASS  QR FAIL
+   ~35 cm, top 40% covered      inliers  415  corner err  0.40%  track PASS  QR FAIL
+   -> tracked 13/13 · QR 11/13 · mean inliers on tilted views 370
+
+== v2: 3000 keypoints · grid coverage 81%
+   ~12 cm                       inliers 1072  corner err  0.29%  track PASS  QR PASS
+   ~20 cm                       inliers 1251  corner err  0.33%  track PASS  QR PASS
+   ~35 cm                       inliers  750  corner err  0.25%  track PASS  QR PASS
+   ~50 cm                       inliers  513  corner err  0.42%  track PASS  QR PASS
+   ~20 cm + 30% tilt            inliers  178  corner err  2.50%  track PASS  QR PASS
+   ~35 cm + 20% tilt            inliers  293  corner err  1.26%  track PASS  QR PASS
+   ~20 cm + 45° rotation        inliers 1146  corner err  0.20%  track PASS  QR PASS
+   ~35 cm + blur                inliers  879  corner err  0.57%  track PASS  QR PASS
+   ~20 cm + dim light 40%       inliers 1256  corner err  0.41%  track PASS  QR PASS
+   ~35 cm + tilt + blur + dim   inliers  641  corner err  0.53%  track PASS  QR PASS
+   ~20 cm, plate covers bottom 40% inliers 1134  corner err  0.32%  track PASS  QR PASS
+   ~20 cm, hand covers left 40% inliers  995  corner err  0.34%  track PASS  QR FAIL
+   ~35 cm, top 40% covered      inliers  429  corner err  0.79%  track PASS  QR FAIL
+   -> tracked 13/13 · QR 11/13 · mean inliers on tilted views 371
+

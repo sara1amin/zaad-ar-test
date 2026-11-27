@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S2-SA-04 / S1-SA-02 · Marker AR test</title>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+  "mindar-image-three": "https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-three.prod.js"
+} }
+</script>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,sans-serif}
+  #ar{position:absolute;inset:0}
+  #hud{position:absolute;left:8px;right:8px;top:8px;background:rgba(255,255,255,.92);border-radius:12px;padding:10px;font-size:14px;z-index:9}
+  #hud b{font-size:15px}
+  .row{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+  button{flex:1;min-height:44px;font-size:14px;border-radius:10px;border:1px solid #ccc;background:#fff}
+  button.on{background:#ffbc0d;border-color:#ffbc0d;font-weight:600}
+  #start{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#fff;z-index:10;flex-direction:column;padding:24px;text-align:center}
+  #start button{flex:none;width:220px;background:#ffbc0d;border:none;font-weight:600}
+</style>
+</head>
+<body>
+<div id="start">
+  <h2>Marker AR test</h2>
+  <p>Tasks S1-SA-02 and S2-SA-04. Put the printed card flat on a table, then press Start and allow the camera.</p>
+  <button id="go">Start</button>
+</div>
+<div id="hud">
+  <b id="state">Looking for the card…</b>
+  <div id="stats">First found: – · Lost: 0 · FPS: –</div>
+  <div class="row">
+    <button data-d="15">15 cm</button><button data-d="30">30 cm</button><button data-d="50">50 cm</button><button data-d="tilt">Tilted</button>
+  </div>
+  <div class="row"><button id="mark">✓ Holds 10 s</button><button id="fail">✗ Lost / jumpy</button><button id="copy">Copy log</button></div>
+</div>
+<div id="ar"></div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MindARThree } from 'mindar-image-three';
+
+const $ = id => document.getElementById(id);
+const log = [`UA: ${navigator.userAgent}`];
+let t0 = 0, found = false, firstFound = null, lost = 0, frames = 0, fps = 0, dist = '–', foundAt = 0;
+
+document.querySelectorAll('[data-d]').forEach(b => b.onclick = () => {
+  document.querySelectorAll('[data-d]').forEach(x => x.classList.remove('on')); b.classList.add('on'); dist = b.dataset.d;
+});
+const rec = ok => { const held = found ? ((performance.now() - foundAt) / 1000).toFixed(1) : '0';
+  log.push(`${new Date().toLocaleTimeString()}\tdistance=${dist}\tresult=${ok ? 'PASS' : 'FAIL'}\theld=${held}s\tlost=${lost}\tfps=${fps}`);
+  $('state').textContent = `Saved: ${dist} → ${ok ? 'PASS' : 'FAIL'}`; };
+$('mark').onclick = () => rec(true); $('fail').onclick = () => rec(false);
+$('copy').onclick = () => navigator.clipboard.writeText(log.join('\n') + `\nfirst_found_ms=${firstFound}`);
+
+$('go').onclick = async () => {
+  $('start').remove();
+  const mind = new MindARThree({ container: $('ar'), imageTargetSrc: './targets.mind', filterMinCF: 0.0001, filterBeta: 0.001 });
+  const { renderer, scene, camera } = mind;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x444444, 2.2));
+  const anchor = mind.addAnchor(0);
+  // card width = 1 unit in MindAR; card is 10.5 cm, burger is ~11 cm -> scale model so it sits on the card
+  const gltf = await new GLTFLoader().loadAsync('./burger_classic.glb');
+  gltf.scene.scale.setScalar(1 / 0.105 * 0.9); gltf.scene.rotation.x = Math.PI / 2;
+  anchor.group.add(gltf.scene);
+  anchor.onTargetFound = () => { found = true; foundAt = performance.now(); if (firstFound === null) firstFound = Math.round(performance.now() - t0);
+    $('state').textContent = 'Card found ✓'; };
+  anchor.onTargetLost = () => { found = false; lost++; $('state').textContent = 'Card lost'; };
+  t0 = performance.now(); await mind.start();
+  let last = performance.now();
+  renderer.setAnimationLoop(() => {
+    renderer.render(scene, camera); frames++;
+    const now = performance.now();
+    if (now - last > 1000) { fps = frames; frames = 0; last = now;
+      $('stats').textContent = `First found: ${firstFound ?? '–'} ms · Lost: ${lost} · FPS: ${fps}`; }
+  });
+};
+</script>
+</body>
+</html>

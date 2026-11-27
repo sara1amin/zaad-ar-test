@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S2-SA-04 · Make targets.mind</title>
+<script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js"></script>
+<style>
+  body{font-family:system-ui,sans-serif;max-width:560px;margin:0 auto;padding:20px;color:#1a1a1a}
+  h1{font-size:20px} p{color:#555;font-size:14px}
+  button{font-size:15px;padding:12px 18px;border-radius:10px;border:none;background:#ffbc0d;font-weight:600}
+  #bar{height:10px;background:#eee;border-radius:5px;margin:16px 0}#fill{height:10px;width:0;background:#292929;border-radius:5px}
+  img{max-width:200px;border:1px solid #ddd;border-radius:8px;display:block;margin:12px 0}
+</style>
+</head>
+<body>
+<h1>Make the MindAR target (targets.mind)</h1>
+<p>Task S2-SA-04. Run this on a laptop in Chrome. It turns the card image into the <b>targets.mind</b> file that the AR test page (and later the app) uses to recognise the card.</p>
+<img id="prev" src="S2-SA-04_target.png" alt="Card v2 target image">
+<button id="go">Make targets.mind</button>
+<div id="bar"><div id="fill"></div></div>
+<p id="msg">Uses S2-SA-04_target.png from this folder.</p>
+<script>
+document.getElementById('go').onclick = async () => {
+  const msg = document.getElementById('msg'), fill = document.getElementById('fill');
+  try {
+    const img = new Image(); img.src = 'S2-SA-04_target.png'; await img.decode();
+    const compiler = new window.MINDAR.IMAGE.Compiler();
+    msg.textContent = 'Compiling… (about 30–60 s)';
+    await compiler.compileImageTargets([img], p => fill.style.width = p.toFixed(0) + '%');
+    const buf = await compiler.exportData();
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([buf])); a.download = 'targets.mind'; a.click();
+    msg.textContent = 'Done. Save targets.mind into this same folder, next to ar_test.html.';
+  } catch (e) { msg.textContent = 'Error: ' + e.message + ' (open this page from a web server, not as a file)'; }
+};
+</script>
+</body>
+</html>

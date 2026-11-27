@@ -1,0 +1,202 @@
+{
+ "v1_B": {
+  "keypoints": 3001,
+  "coverage_pct": 69,
+  "tracked": "13/13",
+  "qr": "11/13",
+  "mean_tilt_inliers": 370,
+  "rows": [
+   {
+    "view": "~12 cm",
+    "inliers": 1033,
+    "corner_err_pct": 0.08,
+    "tracked": true,
+    "qr_scanned": true
+   },
+   {
+    "view": "~20 cm",
+    "inliers": 1248,
+    "corner_err_pct": 0.23,
+    "tracked": true,
+    "qr_scanned": true
+   },
+   {
+    "view": "~35 cm",
+    "inliers": 766,
+    "corner_err_pct": 0.27,
+    "tracked": true,
+    "qr_scanned": true
+   },
+   {
+    "view": "~50 cm",
+    "inliers": 513,
+    "corner_err_pct": 0.42,
+    "tracked": true,
+    "qr_scanned": true
+   },
+   {
+    "view": "~20 cm + 30% tilt",
+    "inliers": 174,
+    "corner_err_pct": 2.58,
+    "tracked": true,
+    "qr_scanned": true
+   },
+   {
+    "view": "~35 cm + 20% tilt",
+    "inliers": 306,
+    "corner_err_pct": 1.44,
+    "tracked": true,
+    "qr_scanned": true
+   },
+   {
+    "view": "~20 cm + 45\u00b0 rotation",
+    "inliers": 1146,
+    "corner_err_pct": 0.22,
+    "tracked": true,
+    "qr_scanned": true
+   },
+   {
+    "view": "~35 cm + blur",
+    "inliers": 848,
+    "corner_err_pct": 0.41,
+    "tracked": true,
+    "qr_scanned": true
+   },
+   {
+    "view": "~20 cm + dim light 40%",
+    "inliers": 1253,
+    "corner_err_pct": 0.9,
+    "tracked": true,
+    "qr_scanned": true
+   },
+   {
+    "view": "~35 cm + tilt + blur + dim",
+    "inliers": 629,
+    "corner_err_pct": 0.74,
+    "tracked": true,
+    "qr_scanned": true
+   },
+   {
+    "view": "~20 cm, plate covers bottom 40%",
+    "inliers": 1136,
+    "corner_err_pct": 0.48,
+    "tracked": true,
+    "qr_scanned": true
+   },
+   {
+    "view": "~20 cm, hand covers left 40%",
+    "inliers": 996,
+    "corner_err_pct": 0.27,
+    "tracked": true,
+    "qr_scanned": false
+   },
+   {
+    "view": "~35 cm, top 40% covered",
+    "inliers": 415,
+    "corner_err_pct": 0.4,
+    "tracked": true,
+    "qr_scanned": false
+   }
+  ]
+ },
+ "v2": {
+  "keypoints": 3000,
+  "coverage_pct": 81,
+  "tracked": "13/13",
+  "qr": "11/13",
+  "mean_tilt_inliers": 371,
+  "rows": [
+   {
+    "view": "~12 cm",
+    "inliers": 1072,
+    "corner_err_pct": 0.29,
+    "tracked": true,
+    "qr_scanned": true
+   },
+   {
+    "view": "~20 cm",
+    "inliers": 1251,
+    "corner_err_pct": 0.33,
+    "tracked": true,
+    "qr_scanned": true
+   },
+   {
+    "view": "~35 cm",
+    "inliers": 750,
+    "corner_err_pct": 0.25,
+    "tracked": true,
+    "qr_scanned": true
+   },
+   {
+    "view": "~50 cm",
+    "inliers": 513,
+    "corner_err_pct": 0.42,
+    "tracked": true,
+    "qr_scanned": true
+   },
+   {
+    "view": "~20 cm + 30% tilt",
+    "inliers": 178,
+    "corner_err_pct": 2.5,
+    "tracked": true,
+    "qr_scanned": true
+   },
+   {
+    "view": "~35 cm + 20% tilt",
+    "inliers": 293,
+    "corner_err_pct": 1.26,
+    "tracked": true,
+    "qr_scanned": true
+   },
+   {
+    "view": "~20 cm + 45\u00b0 rotation",
+    "inliers": 1146,
+    "corner_err_pct": 0.2,
+    "tracked": true,
+    "qr_scanned": true
+   },
+   {
+    "view": "~35 cm + blur",
+    "inliers": 879,
+    "corner_err_pct": 0.57,
+    "tracked": true,
+    "qr_scanned": true
+   },
+   {
+    "view": "~20 cm + dim light 40%",
+    "inliers": 1256,
+    "corner_err_pct": 0.41,
+    "tracked": true,
+    "qr_scanned": true
+   },
+   {
+    "view": "~35 cm + tilt + blur + dim",
+    "inliers": 641,
+    "corner_err_pct": 0.53,
+    "tracked": true,
+    "qr_scanned": true
+   },
+   {
+    "view": "~20 cm, plate covers bottom 40%",
+    "inliers": 1134,
+    "corner_err_pct": 0.32,
+    "tracked": true,
+    "qr_scanned": true
+   },
+   {
+    "view": "~20 cm, hand covers left 40%",
+    "inliers": 995,
+    "corner_err_pct": 0.34,
+    "tracked": true,
+    "qr_scanned": false
+   },
+   {
+    "view": "~35 cm, top 40% covered",
+    "inliers": 429,
+    "corner_err_pct": 0.79,
+    "tracked": true,
+    "qr_scanned": false
+   }
+  ]
+ }
+}
